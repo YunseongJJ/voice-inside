@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="ko"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>노래하는 목 안</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%}body{background:#0b0f14;color:#f2efe9;font-family:Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.02em;overflow:hidden}
+#app{height:100dvh;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:0 3vw;padding:2vh 3.5vw 1.5vh}
+#left{position:relative;min-height:0}#head{position:absolute;inset:0;width:100%;height:100%}
+#right{display:flex;flex-direction:column;justify-content:center;gap:2.2vh;min-height:0}
+.n{display:flex;align-items:baseline;gap:.12em;font-weight:700;font-size:clamp(64px,15vh,150px);line-height:1}.n small{font-size:.32em;font-weight:600;color:#98a2ad}#hz{margin-left:.5em}#vb{margin-right:.35em}
+.off .n,.off #cb{opacity:.28}#cb{position:relative;height:6px;border-radius:3px;background:#232c36;margin-top:-.6vh}#cb:before{content:"";position:absolute;left:50%;top:-5px;width:2px;height:16px;background:#5b6672}#cent{position:absolute;top:-5px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#ffc56e}
+.row{display:grid;grid-template-columns:3.2em 1fr;font-size:clamp(17px,2.9vh,27px);line-height:1.35;padding:1vh 0;border-top:1px solid #232c36}.row b{color:#98a2ad;font-weight:600}.row span{font-weight:600}
+#mid{display:flex;gap:2vw;align-items:center}#fold{width:34vh;height:34vh;flex:none;max-width:24vw}#side{flex:1;min-width:0;display:flex;flex-direction:column;gap:1.2vh}#cyc{width:100%;height:9vh}#hz2,h1{word-break:keep-all;text-wrap:balance}#hz2{font-size:clamp(20px,3.6vh,34px);font-weight:700;color:#ffc56e;line-height:1.2}#mid p{margin:0;font-size:clamp(14px,2vh,18px);color:#a9b2bc;line-height:1.45}#vw{font-size:clamp(34px,7vh,66px);font-weight:700;line-height:1;color:#f2efe9;display:block}
+#line{width:100%;height:12vh}#acc{min-height:1.4em;font-size:clamp(13px,1.9vh,16px);color:#ffc56e}
+footer{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:clamp(12px,1.8vh,15px);color:#8f98a3}footer div{display:flex;gap:8px}
+button{font:inherit;border:1px solid #2f3a46;background:#141b23;color:#e6e2da;border-radius:10px;padding:8px 14px;cursor:pointer;min-height:40px}button:focus-visible{outline:3px solid #ffc56e}
+body:not(.on) .live{visibility:hidden}
+#intro,#ask{position:absolute;z-index:2}#intro{inset:0;display:grid;place-content:center;text-align:center;background:#0b0f14e8;padding:24px;gap:2.2vh;justify-items:center}#intro h1{margin:0;font-size:clamp(30px,min(6.4vh,9.5vw),62px);line-height:1.2;text-wrap:balance}#intro p{margin:0;font-size:clamp(16px,2.5vh,22px);color:#a9b2bc;line-height:1.55;max-width:30em;word-break:keep-all}#go{background:#ffc56e;color:#1c1408;border:0;font-size:clamp(18px,2.8vh,24px);font-weight:600;padding:14px 34px;border-radius:14px}#msg{color:#ff9d8a!important;min-height:1.5em}
+#ask{right:3.5vw;top:2vh;bottom:max(12vh,76px);width:calc((93vw - 3vw)/2.35);min-width:300px;background:#0b0f14;display:flex;flex-direction:column;justify-content:center;gap:2.4vh}#vow{font-size:clamp(110px,30vh,300px);font-weight:700;line-height:1}#how{font-size:clamp(18px,3vh,27px);font-weight:600;line-height:1.4;word-break:keep-all}#ask .b{height:12px;border-radius:6px;background:#232c36;overflow:hidden}#bar{height:100%;width:0;background:#ffc56e}#dots{display:flex;gap:14px;font-size:clamp(18px,3vh,26px)}#dots i{font-style:normal;color:#5b6672;font-weight:600}#dots .now{color:#f2efe9}#dots .ok{color:#ffc56e}
+@media(max-aspect-ratio:1/1){#app{grid-template-columns:1fr;grid-template-rows:minmax(0,1.25fr) minmax(0,1fr) auto;padding:max(1vh,env(safe-area-inset-top)) 5vw max(1vh,env(safe-area-inset-bottom))}#right{gap:1vh;justify-content:flex-start}.n{font-size:6.5vh}#vb{display:inline;font-size:1.5em}#mid{gap:4vw}#fold{width:min(18vh,38vw);height:min(18vh,38vw)}#cyc{height:4.5vh}#mid p.long,#acc,#right .row{display:none}#side{gap:.6vh}.row{font-size:clamp(15px,2.2vh,20px);padding:.6vh 0}#line{display:none}#ask{left:5vw;right:5vw;width:auto;top:53%;bottom:7vh;gap:1.4vh}#vow{font-size:15vh}footer{flex-wrap:wrap}}
+/* 촬영 화면: 그림과 모음, 음만 */
+.film #app{grid-template-columns:minmax(0,1.9fr) minmax(200px,1fr);grid-template-rows:minmax(0,1fr) auto}.film #right>*:not(.n):not(#mid){display:none}.film #mid{flex-direction:column;align-items:flex-start}.film #side{display:none}.film #fold{width:38vh;height:38vh;max-width:30vw}.film #right .n{flex-direction:column;gap:.1em}.film #vb{display:block;font-size:clamp(90px,22vh,230px);line-height:1}.film #note{font-size:clamp(48px,9vh,96px)}.film #oct,.film #hz,.film footer .live,.film .long{display:none}.film footer{justify-content:center}
+@media(max-aspect-ratio:1/1){.film #app{grid-template-columns:1fr;grid-template-rows:minmax(0,2.6fr) minmax(0,1fr) auto}.film #right .n{flex-direction:row;justify-content:center;align-items:baseline;gap:.4em}.film #vb{font-size:13vh}.film #right{flex-direction:row;align-items:center;justify-content:center}.film #fold{width:min(24vh,42vw);height:min(24vh,42vw);max-width:none}.film #right .n{gap:.25em}.film #vb{font-size:min(13vh,24vw)!important}.film #note{font-size:min(8vh,14vw)!important}.film #note{font-size:8vh}}
+</style></head><body><div id="app">
+<div id="left"><canvas id="head" aria-label="옆에서 본 목과 입 안"></canvas></div>
+<div id="right" class="off"><div class="n"><b id="vb">–</b><span id="note">–</span><small id="oct"></small><small id="hz"></small></div><div id="cb"><i id="cent" style="left:50%"></i></div>
+<div><div class="row"><b>혀</b><span id="t1"></span></div><div class="row"><b>입</b><span id="t2"></span></div></div>
+<div id="mid"><canvas id="fold" aria-label="위에서 본 성대"></canvas><div id="side"><p>위에서 본 성대</p><div id="hz2"></div><canvas id="cyc" aria-label="성대가 벌어지는 크기"></canvas><p class="long">떨림은 느리게 보여줘요.</p></div></div>
+<canvas id="line" aria-label="음높이 선"></canvas><div id="acc"></div></div>
+<footer><span>목소리로 추정한 모양이에요.<span class="long"> 성대 모습과 공기, 푸른빛은 직접 찍은 것이 아니라 목소리에 맞춰 계산한 그림이에요.</span></span><div class="live"><button id="re">다시 맞추기</button><button id="film">촬영 화면</button><button id="full">전체 화면</button><button id="off">끄기</button></div></footer></div>
+<div id="intro"><h1>노래하면<br>목 안이 움직여요</h1><p>처음에 아, 에, 이, 오, 우를 한 번씩 내면 내 목소리에 맞춰져요. 소리는 이 기기 안에서만 쓰고 저장하거나 보내지 않아요.</p><button id="go">마이크 켜기</button><p id="msg" role="status"></p></div>
+<div id="ask" hidden><div id="vow"></div><div id="how"></div><div class="b"><div id="bar"></div></div><div id="dots"></div><div><button id="skip">건너뛰기</button></div></div>
+<script>// 목 모양 -> 소리 울림(전달 함수). 혀가 좁히는 자리(xc), 좁힌 넓이(ac), 입술 벌림(al), 콧길(nv)로 목 전체 넓이를 정하고 파동을 계산한다.
+const M=(()=>{
+const N=34,DX=.5,RHO=.00114,C=35000,FN=96,F0=90,F1=4300;                     // 0.5cm 칸 34개 = 17cm
+const GRID=Float64Array.from({length:FN},(_,i)=>F0*Math.pow(F1/F0,i/(FN-1)));
+const mix=(a,b,u)=>a+(b-a)*u,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),ss=u=>(u=cl(u,0,1),u*u*(3-2*u));
+// 넓이(cm2). xc: 성대에서 잰 거리 4~14.5
+function area(p){
+  const A=new Float64Array(N),open=Math.sqrt(p.al/6),front=mix(2.6,7.5,open),back=mix(3.2,6.2,ss((p.xc-5)/7));
+  for(let i=0;i<N;i++){
+    const x=(i+.5)*DX,d=(x-p.xc)/(x<p.xc?3.6:3.2),big=x<p.xc?back:front;
+    let a=p.ac*Math.pow(Math.cosh(1.5*d),2);a=1/Math.sqrt(1/(a*a)+1/(big*big));   // 좁힌 곳에서 부드럽게 넓어지다 한계에 닿음
+    if(x<2.2)a=mix(.45,Math.min(a,2.2),ss((x-.6)/2));                         // 성대 바로 위 좁은 관
+    if(x>15)a=mix(a,p.al,ss((x-15)/1.6));                                    // 입술
+    A[i]=Math.max(.03,a)}
+  return A}
+const mul=(a,b)=>{ // 2x2 복소 행렬 [Ar,Ai,Br,Bi,Cr,Ci,Dr,Di]
+  const r=new Float64Array(8);for(let i=0;i<2;i++)for(let j=0;j<2;j++){let x=0,y=0;for(let k=0;k<2;k++){const p=(i*2+k)*2,q=(k*2+j)*2;x+=a[p]*b[q]-a[p+1]*b[q+1];y+=a[p]*b[q+1]+a[p+1]*b[q]}const o=(i*2+j)*2;r[o]=x;r[o+1]=y}return r};
+function tube(A,f,l=DX){ // 벽에서 잃는 만큼 감쇠를 넣은 관 한 칸
+  const w=2*Math.PI*f,z=RHO*C/A,al=(5.2e-5*Math.sqrt(f)*Math.sqrt(3.5/A)*1.6+.0016*300/(f+120)*Math.sqrt(3/A)),b=w/C*l,a=al*l,ch=Math.cosh(a),sh=Math.sinh(a),c=Math.cos(b),s=Math.sin(b);
+  const cr=ch*c,ci=sh*s,sr=sh*c,si=ch*s;return[cr,ci,z*sr,z*si,sr/z,si/z,cr,ci]}
+const rad=(A,f)=>{const a=Math.sqrt(A/Math.PI),k=2*Math.PI*f/C*a,z=RHO*C/A;return[z*k*k/4,z*k*.6]};       // 입 밖으로 나가는 저항
+const cdiv=(a,b,c,d)=>{const n=c*c+d*d;return[(a*c+b*d)/n,(b*c-a*d)/n]};
+const chain=(A,f,i0,i1)=>{let m=[1,0,0,0,0,0,1,0];for(let i=i0;i<i1;i++)m=mul(m,tube(A[i],f));return m};
+const NOSE=[.7,1.1,1.9,2.8,3.4,3.9,4.1,4,3.5,2.9,2.3,1.9,1.6,1.4,1.1,.9,.75,.7,.75,.8,.85,.8];const VEL=17;    // 콧길은 성대에서 8.5cm 위에서 갈라짐
+// 성대에서 낸 소리가 밖에서 얼마나 크게 들리나(dB)
+function gain(p,f,A=area(p)){
+  if(!p.nv){const m=chain(A,f,0,N),[zr,zi]=rad(A[N-1],f);const dr=m[4]*zr-m[5]*zi+m[6],di=m[4]*zi+m[5]*zr+m[7];return-10*Math.log10(dr*dr+di*di)}
+  const m=chain(A,f,0,VEL),mo=chain(A,f,VEL,N),n=chain(NOSE,f,0,NOSE.length),[zr,zi]=rad(.8,f);   // 입은 닫힘: 끝에서 흐름 0
+  const [yr,yi]=cdiv(mo[4],mo[5],mo[0],mo[1]);
+  const a=[n[0]*zr-n[1]*zi+n[2],n[0]*zi+n[1]*zr+n[3]],b=[n[4]*zr-n[5]*zi+n[6],n[4]*zi+n[5]*zr+n[7]],[qr,qi]=cdiv(b[0],b[1],a[0],a[1]);
+  const Yr=yr+qr,Yi=yi+qi;const tr=m[4]+m[6]*Yr-m[7]*Yi,ti=m[5]+m[6]*Yi+m[7]*Yr;    // 갈림목 압력 1일 때 성대 흐름
+  const [ur,ui]=cdiv(1,0,a[0],a[1]);return 10*Math.log10((ur*ur+ui*ui)/(tr*tr+ti*ti))}
+const env=(p)=>{const A=area(p);return Float64Array.from(GRID,f=>gain(p,f,A))};
+function formants(p,n=3){const A=area(p),o=[];let a=-1e9,b=-1e9;for(let f=120;f<4500&&o.length<n;f+=8){const g=gain(p,f,A);if(b>a&&b>g)o.push(f-8);a=b;b=g}return o}
+// 다섯 모음의 표준 모양
+const VOW={'아':{xc:4.9,ac:.67,al:5.4},'에':{xc:12.2,ac:2.4,al:4.4},'이':{xc:12.5,ac:.5,al:2.6},'오':{xc:6.9,ac:.65,al:.55},'우':{xc:9.2,ac:.5,al:.27}};
+function book(){const B=[];const L=(a,b,n)=>Array.from({length:n},(_,i)=>a*Math.pow(b/a,i/(n-1)));
+  for(let i=0;i<15;i++)for(const ac of L(.22,3.2,8))for(const al of L(.22,6,8)){const p={xc:4.2+i*.72,ac,al};B.push(p)}
+  for(const xc of[6,9,12])for(const ac of[1.2,2.6])B.push({xc,ac,al:.03,nv:1});   // 입 다문 콧소리(음~)
+  for(const p of B)p.e=env(p);return B}
+return{N,DX,GRID,FN,area,gain,env,formants,VOW,book,mix,cl,ss,NOSE,VEL,chain,rad}})();
+if(typeof module!=='undefined')module.exports=M;
+
+// 목소리 -> 음높이, 배음 크기 -> 가장 그럴듯한 목 모양
+const L=(()=>{const {GRID,FN,cl}=M;
+function pitch(x,sr,lo=70,hi=1050){ // YIN. x: 최근 소리
+  const q=2,n=x.length>>1,y=new Float32Array(n);let e=0;for(let i=0;i<n;i++){y[i]=(x[2*i]+x[2*i+1])/2;e+=y[i]*y[i]}
+  const s=sr/q,T=Math.min(n>>1,Math.ceil(s/lo)),W=n-T,d=new Float64Array(T+1);let c=0;d[0]=1;const o=n-W-T;
+  const raw=new Float64Array(T+1);
+  for(let t=1;t<=T;t++){let a=0;for(let i=0;i<W;i++){const v=y[o+i+T]-y[o+i+T-t];a+=v*v}raw[t]=a;c+=a;d[t]=c>0?a*t/c:1}
+  let k=-1;for(let t=Math.max(2,Math.floor(s/hi));t<T;t++)if(d[t]<.14){while(t+1<T&&d[t+1]<d[t])t++;k=t;for(let j=t+1,z=Math.min(T-1,Math.ceil(t*1.22));j<=z;j++)if(d[j]<d[k])k=j;break}
+  if(k<0){let b=1;for(let t=Math.max(2,Math.floor(s/hi));t<T;t++)if(d[t]<b){b=d[t];k=t}if(b>.32)return{f:0,c:1-b,rms:Math.sqrt(e/n)}}
+  let u=0;if(k>1&&k<T){const a=d[k-1],b=d[k],g=d[k+1],z=a-2*b+g;if(z)u=cl(.5*(a-g)/z,-.5,.5)}
+  return{f:s/(k+u),c:1-d[k],rms:Math.sqrt(e/n)}}
+let win=null;
+const amp=(x,o,n,f,sr)=>{const w=2*Math.PI*f/sr,c=2*Math.cos(w);let a=0,b=0;for(let i=0;i<n;i++){const s=x[o+i]*win[i]+c*a-b;b=a;a=s}return a*a+b*b-c*a*b};
+function harm(x,sr,f0){ // 배음마다 크기(dB)와 믿을 정도
+  const n=Math.min(x.length,Math.round(sr*cl(5/f0,.04,.066)));if(!win||win.length!==n){win=new Float32Array(n);for(let i=0;i<n;i++)win[i]=.5-.5*Math.cos(2*Math.PI*(i+.5)/n)}
+  const o=x.length-n,H=[];let top=-200;
+  for(let k=1;k*f0<4100&&k<=36;k++){const f=k*f0,h=10*Math.log10(amp(x,o,n,f,sr)+1e-14),z=10*Math.log10((amp(x,o,n,f-f0/2,sr)+amp(x,o,n,f+f0/2,sr))/2+1e-14);H.push({f,h,s:h-z});top=Math.max(top,h)}
+  for(const q of H)q.w=cl((q.s-3)/12,0,1)*cl((q.h-top+52)/25,0,1);return H}
+const at=(e,f)=>{const i=cl(Math.log(f/GRID[0])/Math.log(GRID[FN-1]/GRID[0])*(FN-1),0,FN-1.001),k=i|0;return e[k]+(e[k+1]-e[k])*(i-k)};
+// 크기와 소리의 기울기(성대 소리의 성질)는 모르므로 맞춰서 뺀 뒤, 남는 차이를 잰다
+function fit(H,e,sc,bias){let S=0,X=0,XX=0,Y=0,XY=0;const n=H.length,r=fit.r;for(let i=0;i<n;i++){const q=H[i];if(!q.w){r[i]=0;continue}const l=Math.log2(q.f/500),y=q.h-at(e,q.f/sc)-(bias?at(bias,q.f):0);r[i]=y;S+=q.w;X+=q.w*l;XX+=q.w*l*l;Y+=q.w*y;XY+=q.w*l*y}
+  if(S<1.2)return 1e3;const R=.35*S,t0=-9;   // 기울기는 옥타브에 -9dB쯤에서 크게 벗어나지 않게
+  const a=S,b=X,c=X,d=XX+R,g0=Y,g1=XY+R*t0,D=a*d-b*c,g=(g0*d-b*g1)/D,t=(a*g1-c*g0)/D;let E=R*(t-t0)*(t-t0)*.15;
+  for(let i=0;i<n;i++){const q=H[i];if(!q.w)continue;const v=Math.abs(r[i]-g-t*Math.log2(q.f/500));E+=q.w*(v<9?v*v:18*v-81)}fit.g=g;fit.t=t;return E/S}
+fit.r=new Float64Array(64);
+const key=p=>[p.xc/2.2,Math.log(p.ac)/.75,Math.log(Math.max(p.al,.05))/.8];
+function solve(H,B,cal,prev){ // 비슷한 모양 여러 개를 섞어서 떨림을 줄인다
+  let S=0;for(const q of H)S+=q.w;if(S<1.2)return null;const pk=prev&&key(prev),n=B.length,E=solve.E;let b=1e9,j=0;
+  for(let i=0;i<n;i++){const p=B[i];let e=fit(H,p.e,cal.sc,cal.bias);p.k=p.k||key(p);
+    e+=.5*(p.ac<.35?1:0)+(p.nv?4:0);if(pk&&!prev.nv==!p.nv){let d=0;for(let z=0;z<3;z++)d+=(p.k[z]-pk[z])**2;e+=Math.min(3,.5*d)}
+    E[i]=e;if(e<b){b=e;j=i}}
+  const nv=B[j].nv?1:0,T=Math.max(.8,b*.12);let W=0,x=0,a=0,l=0;for(let i=0;i<n;i++){const p=B[i];if((p.nv?1:0)!==nv)continue;const v=(E[i]-b)/T;if(v>8)continue;const w=Math.exp(-v);W+=w;x+=w*p.xc;a+=w*Math.log(p.ac);l+=w*Math.log(p.al)}
+  return{xc:x/W,ac:Math.exp(a/W),al:Math.exp(l/W),nv,err:b,sure:cl((S-2.5)/6,0,1)*cl(1.4-b/22,0,1)}}
+solve.E=new Float64Array(4000);
+// 아에이오우를 듣고 목 길이(sc)와 목소리·마이크의 색깔(bias)을 맞춘다
+function tune(rec,VOW){ // rec: {모음:[H,...]}
+  const V=Object.keys(rec),C={};for(const v of V)C[v]=M.env(VOW[v]);let best=null;
+  for(let sc=.82;sc<=1.32;sc+=.02){let e=0;for(const v of V)for(const H of rec[v])e+=fit(H,C[v],sc,null)/rec[v].length;e+=V.length*4*((Math.log(sc/1.06)/.15)**2)*.25;if(!best||e<best.e)best={e,sc}}
+  const P=[];const num=new Float64Array(FN),den=new Float64Array(FN);
+  for(const v of V)for(const H of rec[v]){fit(H,C[v],best.sc,null);const g=fit.g,t=fit.t;for(const q of H)if(q.w){const r=cl(q.h-at(C[v],q.f/best.sc)-g-t*Math.log2(q.f/500),-15,15);P.push([q.f,r,q.w/rec[v].length])}}
+  for(let i=0;i<FN;i++){for(const[f,r,w]of P){const d=Math.log2(f/GRID[i])/.35,z=w*Math.exp(-d*d/2);num[i]+=z*r;den[i]+=z}num[i]/=den[i]+1.5}
+  return{sc:+best.sc.toFixed(2),bias:Array.from(num,v=>+v.toFixed(2)),err:best.e/V.length}}
+// 다섯 모음에서 찾은 자리를 표준 자리로 옮기는 지도. 사이 소리는 가까운 모음의 이동을 섞는다
+function own(rec,VOW,cal){ // 내가 낸 다섯 모음의 울림을 그대로 기억해 둔다
+  cal.tp={};for(const v in rec){const e=M.env(VOW[v]),num=new Float64Array(FN),den=new Float64Array(FN),o=new Float64Array(FN);
+    for(const H of rec[v]){fit(H,e,cal.sc,cal.bias);const g=fit.g,t=fit.t;for(const q of H)if(q.w)for(let i=0;i<FN;i++){const d=Math.log2(q.f/GRID[i])/.11;if(d>3||d<-3)continue;const z=q.w*Math.exp(-d*d/2)/rec[v].length;num[i]+=z*(q.h-g-t*Math.log2(q.f/500));den[i]+=z}}
+    for(let i=0;i<FN;i++){const m=at(e,GRID[i]/cal.sc)+cal.bias[i];o[i]=+((num[i]+.08*m)/(den[i]+.08)).toFixed(1)}cal.tp[v]=Array.from(o)}return cal}
+function land(rec,VOW,B,cal){own(rec,VOW,cal);const o=[];for(const v in rec){let a=[0,0,0],n=0;for(const H of rec[v]){const p=solve(H,B,cal);if(!p||p.nv)continue;const k=key(p);n++;for(let i=0;i<3;i++)a[i]+=k[i]}
+    if(n){a=a.map(x=>x/n);o.push({v,k:a,d:key(VOW[v]).map((x,i)=>x-a[i])})}}cal.land=o;return cal}
+function warp(p,cal,H,VOW){if(!p||!cal.land||!cal.land.length)return p;
+  const V=Object.keys(cal.tp),e=V.map(v=>fit(H,cal.tp[v],1,null)),m=Math.min(...e),v=V[e.indexOf(m)];if(p.nv){if(p.err+1.5<m)return p;p={...p,...VOW[v],nv:0}}
+  const s=e.map(x=>Math.exp(-(x-m)/(1.2+m*.15))),S=s.reduce((a,b)=>a+b),k=key(p);let W=.02,d=[0,0,0],c=[0,0,0];
+  for(const q of cal.land){const r=(k[0]-q.k[0])**2+(k[1]-q.k[1])**2+(k[2]-q.k[2])**2,w=1/(.08+r)**2/40;W+=w;for(let i=0;i<3;i++)d[i]+=w*q.d[i]}
+  V.forEach((v,j)=>{const q=key(VOW[v]);for(let i=0;i<3;i++)c[i]+=s[j]/S*q[i]});const u=.75*Math.exp(-m/14);   // 내 모음과 닮을수록 그 모음의 표준 모양 쪽으로
+  for(let i=0;i<3;i++)k[i]=(k[i]+d[i]/W)*(1-u)+c[i]*u;return{...p,xc:cl(k[0]*2.2,4,13.6),ac:cl(Math.exp(k[1]*.75),.18,4),al:cl(Math.exp(k[2]*.8),.12,6.5),v,far:m}}
+const near=(p,VOW)=>{if(p.nv)return'음';if(p.v)return p.v;const k=key(p);let b=9,o='';for(const v in VOW){const q=key(VOW[v]);const d=Math.hypot(k[0]-q[0],k[1]-q[1],k[2]-q[2]);if(d<b){b=d;o=v}}return o};
+return{pitch,harm,fit,solve,tune:(rec,V,B)=>land(rec,V,B,tune(rec,V)),warp,near,key}})();
+if(typeof module!=='undefined')module.exports=L;
+
+// 옆에서 본 목 단면. 넓이 계산에 쓴 값 그대로 혀·입술 자리를 그린다
+const D=(()=>{const {mix,cl,ss,N}=M;
+const K=[[0,-.9,0,0],[4,-1.15,2,0],[10,-1.25,5,0],[15,-1.1,7.4,-5],[18,-.6,8.9,-28],[21,.5,10.1,-55],[24,1.9,10.75,-78],[27,3.5,10.7,-92],[29,4.5,10.2,-98],[31,5.35,9.35,-97],[32.5,6.15,8.75,-92],[34,6.95,8.5,-90]];
+const cr=(a,b,c,d,u)=>.5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(3*b-a-3*c+d)*u*u*u);
+function wall(i){let k=0;while(k<K.length-2&&i>K[k+1][0])k++;const a=K[Math.max(0,k-1)],b=K[k],c=K[k+1],d=K[Math.min(K.length-1,k+2)],u=cl((i-b[0])/(c[0]-b[0]),0,1);return[cr(a[1],b[1],c[1],d[1],u),cr(a[2],b[2],c[2],d[2],u),mix(b[3],c[3],u)*Math.PI/180]}
+const W=Array.from({length:N+1},(_,i)=>wall(i));
+const C={skin:'#2c2326',skin2:'#6b4f4c',tis:'#a4575a',tis2:'#5e2a30',ton:'#c9485a',ton2:'#6d1f2e',bone:'#cfc3b2',air:'#0b1118',line:'#6d4a42',lip:'#b8525c'};
+function shape(p){const A=M.area(p),I=[],O=[],pr=.95*(1-ss(p.al/1.6))*(p.nv?0:1);
+  for(let i=0;i<=N;i++){const a=(A[Math.max(0,i-1)]+A[Math.min(N-1,i)])/2,d=2*Math.sqrt(a/Math.PI),[x,y,t]=W[i],q=i>31?pr*(i-31)/3:0;O.push([x+q,y]);I.push([x+q+Math.cos(t)*d,y+Math.sin(t)*d])}
+  const jaw=cl(W[31][1]-I[31][1]-1.4,-.7,1.6);return{A,I,O,jaw,pr}}
+function draw(g,w,h,p,o){ // o: {ph 성대 떨림, lv 크기, E 울림[], voice, t}
+  const s=Math.min(h/18.6,w/20.2),X=x=>(x+7.2)*s+(w-20.2*s)/2,Y=y=>h-(y+3.2)*s,S=shape(p),{I,O,jaw,pr}=S,nv=o.vel;
+  const path=(P,close)=>{g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y)));if(close)g.closePath()};
+  const curve=(P,close)=>{g.beginPath();const n=P.length;if(close){const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],s0=m(P[n-1],P[0]);g.moveTo(X(s0[0]),Y(s0[1]));for(let i=0;i<n;i++){const e=m(P[i],P[(i+1)%n]);g.quadraticCurveTo(X(P[i][0]),Y(P[i][1]),X(e[0]),Y(e[1]))}g.closePath()}else{g.moveTo(X(P[0][0]),Y(P[0][1]));for(let i=1;i<n-1;i++){const e=[(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2];g.quadraticCurveTo(X(P[i][0]),Y(P[i][1]),X(e[0]),Y(e[1]))}g.lineTo(X(P[n-1][0]),Y(P[n-1][1]))}};
+  g.lineJoin=g.lineCap='round';const j=jaw,ul=O[34],ll=I[34];
+  // 얼굴
+  const face=[[-6.6,-3.9],[-6.5,1],[-6.9,6],[-7,11],[-6,16],[-2,18.5],[4,18.2],[7,16],[7.5,14],[7.3,13.2],[8.3,11.9],[9.4,10.75],[9.2,10.2],[8.2,9.95],[7.6+pr*.5,9.75],[ul[0]+.75,9.35],[ul[0]+.72,ul[1]+.15],[ul[0]+.05,ul[1]],[ll[0]-.1,ll[1]],[ll[0]+.55,ll[1]-.15],[ll[0]+.5,ll[1]-.95],[ll[0]-.35-pr*.4,ll[1]-1.6],[7.15,5.2-j],[6.7,3.9-j],[5.3,3.2-j],[3.9,2.6-j*.7],[3.3,1.2-j*.2],[3.3,-1],[3.6,-3.9]];
+  curve(face,true);{const q=g.createRadialGradient(X(1),Y(9),2*s,X(0),Y(7),14*s);q.addColorStop(0,'#3d2c2e');q.addColorStop(1,'#1b1619');g.fillStyle=q}g.fill();g.strokeStyle=C.skin2;g.lineWidth=s*.09;g.stroke();
+  // 목뼈
+  for(let i=0;i<6;i++){const y=-2.6+i*2.05,x=-3.4-.25*Math.sin(i*.8);g.beginPath();g.roundRect(X(x-.75),Y(y+.75),1.5*s,1.5*s,.35*s);g.fillStyle=C.bone;g.fill();g.strokeStyle='#7d7468';g.lineWidth=s*.05;g.stroke()}
+  // 콧속
+  const nose=[[-1.15,8.3],[-1.35,10.4],[-.9,12.2],[.8,13.1],[4,13.3],[6.6,12.7],[8.2,11.4],[8.75,10.55],[8.1,10.35],[7.3,10.75],[5.6,11.35],[3.4,11.75],[1.7,11.75],[.5,11.1],[-.4,9.9]];
+  curve(nose,true);g.fillStyle=C.air;g.fill();if(nv>.05&&o.lv>.02){g.save();g.clip();g.globalAlpha=nv*cl(.25+o.lv,0,.85);g.fillStyle='#1fa79b';g.fill();g.restore()}
+  g.strokeStyle='#8a4a4e';g.lineWidth=.42*s;for(const [a,b,c] of[[1.6,12.55,4.6],[2.2,12.15,5.2]]){g.beginPath();g.moveTo(X(a),Y(b));g.quadraticCurveTo(X((a+c)/2),Y(b+.12),X(c),Y(b-.12));g.stroke()}
+  // 숨길: 기관 + 목 + 입
+  g.fillStyle=C.air;path([[-.95,.2],[-1,-3.9],[.95,-3.9],[.9,.2]],true);g.fill();
+  path([...O,...I.slice().reverse()],true);g.fill();g.strokeStyle=C.air;g.lineWidth=.12*s;g.stroke();
+  // 울림: 계산한 압력이 클수록 밝게
+  if(o.E&&o.lv>.02)for(let i=0;i<N;i++){const v=o.E[i]*cl(o.lv*1.6,0,1);if(v<.03)continue;path([O[i],O[i+1],I[i+1],I[i]],true);g.globalAlpha=cl(v*.62,0,.7);g.fillStyle='#1fa79b';g.fill();g.globalAlpha=1}
+  g.save();path([...O,...I.slice().reverse()],true);g.clip();air(g,X,Y,s,S,o);g.restore();
+  // 입천장(뼈)과 여린입천장
+  const pal=[];for(let i=23;i<=30;i++)pal.push(O[i]);const pt=[[5.6,10.9],[4.4,11.35],[3,11.6],[1.7,11.5]];
+  curve([...pal,...pt],true);g.fillStyle=C.tis;g.fill();g.strokeStyle=C.tis2;g.lineWidth=.06*s;g.stroke();
+  const a=[1.75,11.1],b=[mix(.35,.75,nv),mix(10.45,9.6,nv)],c=[mix(-1,.25,nv),mix(9.35,8.05,nv)];g.beginPath();g.moveTo(X(a[0]),Y(a[1]));g.quadraticCurveTo(X(b[0]),Y(b[1]),X(c[0]),Y(c[1]));g.strokeStyle=C.tis2;g.lineWidth=.92*s;g.stroke();g.strokeStyle=C.tis;g.lineWidth=.78*s;g.stroke();
+  // 아래턱뼈, 혀
+  const T=[];for(let i=7;i<=30;i++)T.push(I[i]);const tip=I[30];
+  const root=[[tip[0]+.15,tip[1]-.35],[tip[0]-.35,tip[1]-1],[4.3,5.6-j],[4.6,4.6-j],[3.6,3.9-j*.8],[2.5,3.1-j*.4],[1.9,2.5]];
+  curve([[5.35,I[31][1]-.75],[5.75,I[31][1]-.75],[6.35,6.2-j],[6.2,4.7-j],[5.2,4.2-j],[4.75,4.9-j],[5,6.4-j]],true);g.fillStyle=C.bone;g.fill();g.strokeStyle='#7d7468';g.lineWidth=.06*s;g.stroke();
+  // 입바닥 근육과 목뿔뼈: 혀뿌리를 아래턱과 목에 잇는다
+  curve([[I[7][0]-.05,I[7][1]],[I[10][0],I[10][1]],[3.6,5.2-j],[5,5-j],[5.5,4.2-j],[4.6,3.3-j],[3.5,2.5-j*.6],[2.6,1.7],[1.7,1.5],[I[5][0]+.25,1.9]],true);g.fillStyle='#7e3540';g.fill();
+  g.beginPath();g.ellipse(X(2.35),Y(2.15),.42*s,.26*s,.5,0,7);g.fillStyle=C.bone;g.fill();g.strokeStyle='#7d7468';g.lineWidth=.05*s;g.stroke();
+  curve([...T,...root],true);{const q=g.createLinearGradient(X(4),Y(9),X(5),Y(3));q.addColorStop(0,'#e8687a');q.addColorStop(.45,'#b93a4d');q.addColorStop(1,'#64202d');g.fillStyle=q}g.fill();g.save();g.clip();curve(T.map(([a,b])=>[a,b-.18]));g.strokeStyle='rgba(255,190,196,.55)';g.lineWidth=.2*s;g.stroke();g.restore();curve([...T,...root],true);g.strokeStyle=C.ton2;g.lineWidth=.09*s;g.stroke();
+  // 후두덮개: 혀뿌리 뒤에 선 잎사귀
+  {const bx=I[4][0]+.35,by=1.55,tx=I[8][0]-.42,ty=4.35;g.beginPath();g.moveTo(X(bx-.12),Y(by));g.quadraticCurveTo(X((bx+tx)/2-.42),Y(3),X(tx),Y(ty));g.quadraticCurveTo(X(tx+.3),Y(3.4),X(bx+.32),Y(by+.05));g.closePath();g.fillStyle='#c98a70';g.fill();g.strokeStyle=C.tis2;g.lineWidth=.06*s;g.stroke()}
+  // 이
+  const tooth=(x,y,d)=>{g.beginPath();g.moveTo(X(x-.24),Y(y));g.quadraticCurveTo(X(x-.2),Y(y-d*1.05),X(x+.12),Y(y-d*1.1));g.quadraticCurveTo(X(x+.34),Y(y-d*.6),X(x+.3),Y(y));g.closePath();g.fillStyle='#efe9dc';g.fill();g.strokeStyle='#8c8374';g.lineWidth=.05*s;g.stroke()};
+  tooth(5.45,O[31][1]+.5,.85);tooth(5.35,I[31][1]-.8,-.85);
+  // 입술
+  const lip=(x,y,d)=>{g.beginPath();g.ellipse(X(x),Y(y+d*.42),.62*s,.44*s,d>0?.15:-.15,0,7);g.fillStyle=C.lip;g.fill()};lip(ul[0]+.05,ul[1]-.02,1);lip(ll[0]+.02,ll[1]+.02,-1);
+  // 성대: 옆에서 보면 앞뒤로 누운 띠. 떨릴 때 띠의 윗선이 살짝 물결친다(느리게 보여줌)
+  g.fillStyle=C.air;g.fillRect(X(-.98),Y(.95),1.9*s,1.25*s);
+  g.fillStyle='#8c4448';g.beginPath();g.roundRect(X(-1),Y(.98),1.95*s,.3*s,.12*s);g.fill();
+  g.beginPath();g.moveTo(X(-1),Y(-.35));for(let k=0;k<=12;k++){const u=k/12;g.lineTo(X(-1+u*1.95),Y(.22+(o.voice?.13*Math.sin(Math.PI*u)*Math.sin(o.ph):-.05)))}g.lineTo(X(.95),Y(-.35));g.closePath();g.fillStyle=o.voice?'#fff0cf':'#b99f90';g.fill();g.strokeStyle=C.tis2;g.lineWidth=.07*s;g.stroke();
+  out(g,X,Y,s,S,o,nv);
+  // 입 밖으로 나가는 소리
+  if(o.voice&&o.lv>.02){const from=nv>.5?[9.3,10]:[(ul[0]+ll[0])/2+.8,(ul[1]+ll[1])/2];for(let i=0;i<3;i++){const u=((o.t*.55+i/3)%1),r=(.6+u*3.1);g.beginPath();g.arc(X(from[0]),Y(from[1]),r*s,nv>.5?.15:-.6,nv>.5?1.1:.6);g.strokeStyle=`rgba(126,240,224,${(1-u)*cl(o.lv*1.3,0,.8)})`;g.lineWidth=.13*s;g.stroke()}}
+  return{X,Y,s,S}}
+// 공기 알갱이: 성대가 열릴 때마다 한 무리씩 올라와, 좁은 곳에서는 빨라지고 입(또는 코) 밖으로 흩어진다
+let P=[],Q=[],was=0,lt=0;
+function air(g,X,Y,s,S,o){const dt=Math.min(.05,Math.max(0,o.t-lt));lt=o.t;const pul=o.voice?Math.max(0,Math.sin(o.ph)):0,n=o.voice?(pul>.2?2+4*o.lv*pul:0):o.wind?4:.12;for(let i=0;i<n;i++)if(Math.random()<(n<1?n:1)&&P.length<520)P.push({u:-3+Math.random()*.6,q:.12+Math.random()*.76,v:.8+Math.random()*.4,z:Math.random()});
+  const {A,I,O}=S,nose=o.vel>.5;g.globalCompositeOperation='lighter';for(const k of P){const i=cl(Math.floor(k.u),0,N-1),a=k.u<0?2.2:A[i];k.u+=dt*(o.voice||o.wind?15:5)*k.v*cl(2.3/Math.pow(a+.25,.62),.55,3.6);if(k.u<0){const x=-.8+1.6*k.q,y=k.u*.5;dot(g,X(x),Y(y),s*.075,.5+.4*k.z);continue}if(k.u>=N||nose&&k.u>17+k.z*3){if(!nose){const e=N,x=I[e][0]+(O[e][0]-I[e][0])*k.q,y=I[e][1]+(O[e][1]-I[e][1])*k.q;Q.push({x,y,vx:2+5*Math.random(),vy:(k.q-.5)*3.4+(Math.random()-.5)*1.6,a:0})}else if(Math.random()<.5)Q.push({x:8.9,y:10.5,vx:2+2*Math.random(),vy:-1.2-Math.random(),a:0});k.d=1;continue}
+    const f=k.u-i,x0=I[i][0]+(I[i+1][0]-I[i][0])*f,y0=I[i][1]+(I[i+1][1]-I[i][1])*f,x1=O[i][0]+(O[i+1][0]-O[i][0])*f,y1=O[i][1]+(O[i+1][1]-O[i][1])*f;dot(g,X(x0+(x1-x0)*k.q),Y(y0+(y1-y0)*k.q),s*.08,.55+.45*k.z)}
+  P=P.filter(k=>!k.d);g.globalCompositeOperation='source-over'}
+function dot(g,x,y,r,a){g.globalAlpha=a*.22;g.fillStyle='#4fe3d0';g.beginPath();g.arc(x,y,r*2.8,0,7);g.fill();g.globalAlpha=a;g.fillStyle='#d9fff8';g.beginPath();g.arc(x,y,r,0,7);g.fill();g.globalAlpha=1}
+function out(g,X,Y,s,S,o){const dt=.016;g.save();g.globalCompositeOperation='lighter';for(const k of Q){k.a+=dt;k.x+=k.vx*dt;k.y+=k.vy*dt;k.vx*=.985;const u=1-k.a/1.1;if(u>0)dot(g,X(k.x),Y(k.y),s*.08*(1+k.a),u*.8)}Q=Q.filter(k=>k.a<1.1);g.restore()}
+function field(p,H){ // 지금 소리의 배음마다 목 안 압력을 거꾸로 계산해 더한다
+  const A=M.area(p),E=new Float64Array(N);for(const q of H){if(!q.w||q.f>3200)continue;const[zr,zi]=M.rad(A[N-1],q.f),am=Math.pow(10,q.h/20)/q.f;let P=[zr*am,zi*am],U=[am,0];
+    for(let i=N-1;i>=0;i--){const b=2*Math.PI*q.f/35000*M.DX,c=Math.cos(b),s=Math.sin(b),z=39.9/A[i];const p2=[P[0]*c-z*s*U[1],P[1]*c+z*s*U[0]],u2=[U[0]*c-s/z*P[1],U[1]*c+s/z*P[0]];P=p2;U=u2;E[i]+=(P[0]*P[0]+P[1]*P[1])}}
+  let m=1e-30;for(const v of E)m=Math.max(m,v);return Array.from(E,v=>cl(1+10*Math.log10(v/m+1e-9)/16,0,1))}
+return{draw,field,shape}})();
+
+(()=>{const $=q=>document.querySelector(q),{cl,mix}=M,VOW=M.VOW,B=M.book(),REST={xc:9.4,ac:2.2,al:.3};
+const cv=$('#head'),g=cv.getContext('2d'),fo=$('#fold'),fg=fo.getContext('2d'),li=$('#line'),lg=li.getContext('2d');
+const NOTE=['도','도#','레','레#','미','파','파#','솔','솔#','라','라#','시'];
+let ac,an,buf,spec,stream,cal=null,mode='idle',p={...REST},goal={...REST},vel=0,lv=0,ph=0,E=null,f0=0,sm=0,floor=.002,quiet=9,last=0,hist=[],lastH=null,label='',votes=[],prev=null,tick=0,sure=0,jump=0;
+try{const c=JSON.parse(localStorage.getItem('목단면')||'null');if(c&&c.tp&&c.land)cal=c}catch(e){}
+function fit(c){const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return[w,h]}
+async function start(){$('#msg').textContent='';
+  if(!navigator.mediaDevices?.getUserMedia){$('#msg').textContent='이 브라우저에서는 마이크를 쓸 수 없어요. 크롬에서 열어 주세요.';return}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}})}catch(e){$('#msg').textContent=e.name==='NotAllowedError'?'마이크가 막혀 있어요. 주소창 왼쪽 표시를 눌러 마이크를 허용한 뒤 다시 눌러 주세요.':'마이크를 찾지 못했어요. 연결을 확인하고 다시 눌러 주세요.';return}
+  ac=new(window.AudioContext||webkitAudioContext)({latencyHint:'interactive'});await ac.resume();an=ac.createAnalyser();an.fftSize=4096;an.smoothingTimeConstant=0;ac.createMediaStreamSource(stream).connect(an);buf=new Float32Array(4096);spec=new Float32Array(2048);
+  stream.getAudioTracks()[0].onended=stop;document.body.classList.add('on');$('#intro').hidden=true;cal?live():calib()}
+function stop(){stream?.getTracks().forEach(t=>t.stop());ac?.close();ac=an=stream=null;mode='idle';document.body.classList.remove('on','film');$('#intro').hidden=false;$('#ask').hidden=true;f0=0;lv=0;goal={...REST};label=''}
+// 처음 맞추기
+const ORD=['아','에','이','오','우'],NEED=45;let step=0,rec={},got=[],wait=0;
+function calib(){mode='cal';step=0;rec={};got=[];wait=.5;cal=null;$('#ask').hidden=false;ask()}
+function ask(t){$('#vow').textContent=ORD[step];$('#how').textContent=t||'편한 높이로 길게 내 주세요';$('#dots').innerHTML=ORD.map((v,i)=>`<i class="${i<step?'ok':i===step?'now':''}">${v}</i>`).join('')}
+function calFrame(q,H,dt){goal={...VOW[ORD[step]]};if(wait>0){wait-=dt;got=[];$('#bar').style.width='0';return}
+  if(!H){if(quiet>.3&&got.length){got=[]}}
+  else{if(got.length&&Math.abs(Math.log2(q.f/got[got.length-1].f))>.12)got=[];got.push({f:q.f,H});}
+  $('#bar').style.width=cl((got.length)/(NEED+12)*100,0,100)+'%';
+  if(got.length>=NEED+12){rec[ORD[step]]=got.slice(12).map(x=>x.H);got=[];wait=.9;if(++step<5)return ask();finish()}}
+function finish(){const c=L.tune(rec,VOW,B);let bad='';for(const v of ORD){let n=0;for(const H of rec[v]){const r=L.warp({...VOW[v],err:0,sure:1},c,H,VOW);n+=r.v===v}if(n/rec[v].length<.6)bad+=v}
+  if(bad&&!finish.again){finish.again=1;step=0;rec={};wait=1.2;ask('소리가 서로 비슷하게 들렸어요. 입 모양을 조금 더 크게 해서 한 번만 다시 할게요');return}
+  finish.again=0;cal=c;try{localStorage.setItem('목단면',JSON.stringify(c))}catch(e){}live()}
+function live(){mode='live';prev=null;$('#ask').hidden=true}
+function hear(dt){an.getFloatTimeDomainData(buf);const sr=ac.sampleRate,q=L.pitch(buf,sr);let r=0;for(let i=2048;i<4096;i++)r+=buf[i]*buf[i];r=Math.sqrt(r/2048);
+  if(!q.f||q.c<.6)floor=r<floor?mix(floor,r,.3):mix(floor,r,.004);floor=cl(floor,.0002,.02);
+  let on=q.f&&q.c>.8&&r>Math.max(.0025,floor*2.5);let H=null;
+  if(on&&f0&&Math.abs(Math.log2(q.f/f0))>.4&&!(jump&&Math.abs(Math.log2(q.f/jump))<.1)){jump=q.f;on=false}else jump=0;   // 한 번만 크게 튄 음은 버린다
+  if(on){H=L.harm(buf,sr,q.f);quiet=0;f0=f0&&Math.abs(Math.log2(q.f/f0))<.4?f0*Math.pow(q.f/f0,.5):q.f;lastH=H}else quiet+=dt;
+  sm=Math.max(r,sm*.93);lv=mix(lv,on?cl((20*Math.log10(r+1e-9)+56)/36,.12,1):0,on?.4:.18);if(quiet>.18){f0=0}
+  if(mode==='cal')return calFrame(q,H,dt);
+  if(H){let s=L.solve(H,B,cal||{sc:f0>165?1.16:1,bias:null},prev);if(s){prev=s;const z=cal?L.warp(s,cal,H,VOW):s;sure=mix(sure,z.sure*(f0>520?.4:f0>380?.7:1),.2);const u=.42;goal={xc:mix(goal.xc,z.xc,u),ac:Math.exp(mix(Math.log(goal.ac),Math.log(z.ac),u)),al:Math.exp(mix(Math.log(Math.max(.05,goal.al)),Math.log(Math.max(.05,z.al)),u)),nv:z.nv};votes.push(L.near(z,VOW));if(votes.length>9)votes.shift();const n={};let b='';for(const v of votes){n[v]=(n[v]||0)+1;if(!b||n[v]>n[b])b=v}if(n[b]>=5||!label)label=b}}
+  else if(quiet>.05){ // 바람 소리(ㅅ)
+    an.getFloatFrequencyData(spec);const k=sr/4096;let hi=0,al=1e-12;for(let i=Math.round(300/k);i<Math.min(2048,11000/k);i++){const v=Math.pow(10,spec[i]/10);al+=v;if(i*k>4200)hi+=v}
+    if(r>Math.max(.004,floor*3)&&hi/al>.62){goal={xc:14.2,ac:.14,al:2,s:1};label='ㅅ';quiet=.06}
+    else if(quiet>.35){goal={...REST};label='';votes=[];prev=null}}}
+const say=()=>{if(!label)return['쉬고 있어요','입을 다물고 있어요','쉬고 있어요'];if(goal.s)return['혀끝이 윗잇몸 가까이','조금 열림','떨리지 않고 바람만 지나가요'];
+  const x=p.xc,t=goal.nv?'입안에서 쉬어요':x<6?'뿌리가 목 뒤쪽으로':x<8?'뒤쪽이 목 뒤로 당겨짐':x<10.6?'뒤쪽이 위로 올라감':p.ac<1.1?'앞쪽이 입천장 가까이':'앞쪽으로 나옴',m=goal.nv?'다물고 코로 나가요':p.al>3.6?'크게 벌림':p.al>1.2?'살짝 벌림':'동그랗게 오므림';
+  return[t,m,f0?`1초에 ${Math.round(f0)}번 떨려요`:'']};
+// 위에서 내려다본 성대. 1초에 수백 번이라 느리게 보여준다. 높은 음일수록 길고 얇고, 덜 벌어진다
+const GL=x=>{x=((x%1)+1)%1;return x<.42?Math.sin(Math.PI*x/.42*.5)**2:x<.62?Math.cos(Math.PI*(x-.42)/.2*.5)**2:0};
+let breath=1;function folds(){const[w,h]=fit(fo),R=Math.min(w,h)*.47,s=R/5,on=f0>0,st=on?cl(Math.log2(f0/90)/3,0,1):.25;breath=mix(breath,on?0:1,on?.35:.1);const u=ph/(2*Math.PI),op=mix((.12+1.0*(1-st*.55)*cl(.4+lv,0,1))*GL(u),2.1,breath),Ln=3.05+st*.75,th=1.75-st*.7;
+  fg.clearRect(0,0,w,h);fg.save();fg.translate(w/2,h/2);fg.beginPath();fg.arc(0,0,R,0,7);fg.clip();let q=fg.createRadialGradient(0,-.4*s,.6*s,0,0,R);q.addColorStop(0,'#d06a6a');q.addColorStop(.55,'#93383f');q.addColorStop(1,'#1f0c10');fg.fillStyle=q;fg.fillRect(-R,-R,2*R,2*R);
+  // 둘레 주름(가짜 성대)
+  for(const d of[-1,1]){fg.beginPath();fg.moveTo(d*.5*s,-4.4*s);fg.bezierCurveTo(d*4.3*s,-2.6*s,d*4.2*s,2*s,d*1.7*s,4.3*s);fg.lineTo(d*5*s,5*s);fg.lineTo(d*5*s,-5*s);fg.closePath();q=fg.createLinearGradient(d*1.8*s,0,d*4.8*s,0);q.addColorStop(0,'rgba(190,84,84,.95)');q.addColorStop(1,'rgba(60,18,24,.95)');fg.fillStyle=q;fg.fill()}
+  const top=-Ln*s,bot=Ln*.86*s,gap=o=>{fg.beginPath();fg.moveTo(0,top);fg.bezierCurveTo(o*.75*s,top*.35,o*1.05*s,bot*.35,o*(.12+.88*breath)*s,bot)};
+  // 틈(기관이 보이는 어두운 곳)
+  fg.beginPath();fg.moveTo(0,top);fg.bezierCurveTo(op*.8*s,top*.35,op*1.1*s,bot*.35,op*(.1+.9*breath)*s,bot);fg.lineTo(-op*(.1+.9*breath)*s,bot);fg.bezierCurveTo(-op*1.1*s,bot*.35,-op*.8*s,top*.35,0,top);q=fg.createLinearGradient(0,top,0,bot);q.addColorStop(0,'#12060a');q.addColorStop(1,'#050304');fg.fillStyle=q;fg.fill();
+  for(const d of[-1,1]){const o=d*Math.max(op,.03),e=o*(.1+.9*breath);fg.beginPath();fg.moveTo(d*.02*s,top);fg.bezierCurveTo(o*.8*s,top*.35,o*1.1*s,bot*.35,e*s,bot);fg.lineTo((e+d*th*.95)*s,bot);fg.bezierCurveTo((o*1.05+d*th*1.12)*s,bot*.35,(o*.75+d*th*.92)*s,top*.35,d*.5*s,top);fg.closePath();q=fg.createLinearGradient(o*s,0,(o+d*th*1.1)*s,0);q.addColorStop(0,'#fffaf0');q.addColorStop(.45,'#f3dccb');q.addColorStop(1,'#c98a80');fg.fillStyle=q;fg.shadowColor='rgba(0,0,0,.55)';fg.shadowBlur=.35*s;fg.fill();fg.shadowBlur=0;
+    fg.beginPath();fg.moveTo((d*.18)*s,top*.86);fg.bezierCurveTo((o*.8+d*.34)*s,top*.3,(o*1.08+d*.4)*s,bot*.3,(e+d*.36)*s,bot*.86);fg.strokeStyle='rgba(255,255,255,.75)';fg.lineWidth=.09*s;fg.stroke();
+    q=fg.createRadialGradient((e+d*.75)*s,bot,.1*s,(e+d*.75)*s,bot+.1*s,1.15*s);q.addColorStop(0,'#e59a94');q.addColorStop(1,'#a04a50');fg.fillStyle=q;fg.beginPath();fg.ellipse((e+d*.72)*s,bot+.15*s,.8*s,.92*s,0,0,7);fg.fill()}
+  q=fg.createRadialGradient(0,0,R*.72,0,0,R);q.addColorStop(0,'rgba(8,5,7,0)');q.addColorStop(1,'rgba(8,5,7,.85)');fg.fillStyle=q;fg.fillRect(-R,-R,2*R,2*R);fg.restore();
+  // 한 번 떨리는 동안 벌어지는 크기
+  const cy=$('#cyc'),cg=cy.getContext('2d'),[W,H]=fit(cy),b=H*.86,A=on?(1-st*.5)*cl(.45+lv*.6,0,1):0;cg.clearRect(0,0,W,H);cg.beginPath();for(let i=0;i<=80;i++){const x=i/80,y=b-(H*.74)*A*GL(x*2);cg[i?'lineTo':'moveTo'](x*W,y)}cg.strokeStyle='#ffc56e';cg.lineWidth=H*.035;cg.lineJoin='round';cg.stroke();cg.lineTo(W,H);cg.lineTo(0,H);cg.closePath();cg.fillStyle='rgba(255,197,110,.16)';cg.fill();if(on){const x=((u%2)+2)%2/2*W;cg.fillStyle='#fff';cg.beginPath();cg.arc(x,b-(H*.74)*A*GL(u),H*.075,0,7);cg.fill()}}
+function line(now){const[w,h]=fit(li);lg.clearRect(0,0,w,h);const n=T=>h-(T-lo)/(hi-lo)*h;while(hist.length&&now-hist[0].t>7)hist.shift();let lo=45,hi=69;const v=hist.filter(q=>q.m);if(v.length){lo=Math.min(lo,...v.map(q=>q.m-2));hi=Math.max(hi,...v.map(q=>q.m+2))}
+  lg.font=`${Math.round(h*.13)}px system-ui`;lg.textBaseline='middle';for(let m=Math.ceil(lo/12)*12;m<=hi;m+=12){lg.strokeStyle='rgba(255,255,255,.13)';lg.lineWidth=1.5;lg.beginPath();lg.moveTo(h*.3,n(m));lg.lineTo(w,n(m));lg.stroke();lg.fillStyle='#8f98a3';lg.fillText('도',2,n(m))}
+  lg.strokeStyle='#ffc56e';lg.lineWidth=h*.045;lg.lineCap=lg.lineJoin='round';lg.beginPath();let up=true;for(const q of hist){if(!q.m){up=true;continue}const x=w-(now-q.t)/7*(w-h*.3),y=n(q.m);up?lg.moveTo(x,y):lg.lineTo(x,y);up=false}lg.stroke()}
+function frame(ms){const now=ms/1000,dt=Math.min(.05,now-last||.016);last=now;if(an)hear(dt);
+  const u=1-Math.exp(-dt*17);p.xc=mix(p.xc,goal.xc,u);p.ac=mix(p.ac,goal.ac,u);p.al=mix(p.al,goal.nv?.03:goal.al,u);p.nv=0;vel=mix(vel,mode!=='cal'&&(goal.nv||!label)?1:0,u*.7);
+  ph+=dt*2*Math.PI*(f0?cl(1.3+Math.log2(f0/80)*1.1,1.2,5):0);if(lastH&&f0&&tick++%3===0){const e=D.field(p,lastH);E=E?E.map((v,i)=>mix(v,e[i],.35)):e}
+  const[w,h]=fit(cv);g.clearRect(0,0,w,h);D.draw(g,w,h,{...p,nv:0},{ph,lv,E,voice:f0>0,wind:!!goal.s&&!f0,t:now,vel});folds();
+  const m=f0?69+12*Math.log2(f0/440):0;hist.push({t:now,m});line(now);
+  if(m){const k=Math.round(m),c=Math.round((m-k)*100);$('#note').textContent=NOTE[(k%12+12)%12];$('#oct').textContent=Math.floor(k/12)-1;$('#hz').textContent=`${Math.round(f0)}Hz`;$('#cent').style.left=50+c*.9+'%'}$('#right').classList.toggle('off',!m);
+  if(tick%4===0||!f0){const[a,b,c]=say();$('#t1').textContent=a;$('#t2').textContent=b;$('#hz2').textContent=c;$('#vb').textContent=label||'–';$('#acc').textContent=!label?'':f0>520?'음이 높아서 입 모양은 대략이에요':mode==='live'&&!goal.s&&sure<.3?'소리가 작거나 흐려서 대략이에요':''}
+  requestAnimationFrame(frame)}
+$('#go').onclick=start;$('#off').onclick=stop;$('#re').onclick=()=>an&&calib();$('#skip').onclick=()=>{cal=null;live()};$('#film').onclick=e=>{e.stopPropagation();document.body.classList.add('film')};$('#app').addEventListener('click',()=>document.body.classList.remove('film'));$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)ac?.resume()});
+window.__t=()=>({mode,label,p:{...p},f0,sure,step,cal:cal&&{sc:cal.sc},lv,err:prev&&prev.err});requestAnimationFrame(frame)})();
+</script></body></html>
